@@ -1,0 +1,33 @@
+# Build Script for Standalone APK
+
+# Define build number and version
+android {
+    compileSdkVersion 33
+
+    defaultConfig {
+        applicationId "com.example.lintagram"
+        minSdkVersion 21
+        targetSdkVersion 33
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+// Task for building the APK
+task buildStandAloneApk(type: com.android.build.gradle.tasks.factory.AndroidUnitTest) {
+    outputs.upToDateWhen { false }
+}
+
+// Set Java 17
+tasks.withType(JavaCompile) {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
